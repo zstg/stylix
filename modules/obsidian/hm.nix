@@ -33,12 +33,19 @@ mkTarget {
         polarity,
         colorGeneration,
       }:
+      let
+        polarity' = if polarity == "dark" then polarity else "light";
+      in
       {
         programs.obsidian.defaultSettings.cssSnippets = with colors.withHashtag; [
           {
             name = "Stylix Config";
             text = ''
+<<<<<<< HEAD
               .theme-${colorGeneration.polarity} {
+=======
+              .theme-${polarity'} {
+>>>>>>> 6c382b2 (obsidian: normalize 'either' polarity variant to 'light' (#2288))
                   /* Base Colors */
                   --color-base-00: ${base00};
                   --color-base-05: ${base00};
