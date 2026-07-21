@@ -1,12 +1,7 @@
 { mkTarget, lib, ... }:
 mkTarget {
   config = [
-    (
-      { colorGeneration }:
-      {
-        services.glance.settings.theme.light = colorGeneration.polarity == "light";
-      }
-    )
+    ({ polarity }: { services.glance.settings.theme.light = polarity == "light"; })
     (
       { colors }:
       let
