@@ -61,25 +61,6 @@ mkTarget {
     };
   };
 
-<<<<<<< HEAD
-  config = lib.mkIf (config.stylix.enable && config.stylix.targets.qt.enable) (
-    let
-      icons =
-        if (config.stylix.colorGeneration.polarity == "dark") then
-          config.stylix.icons.dark
-        else
-          config.stylix.icons.light;
-
-      recommendedStyles = {
-        gnome =
-          if config.stylix.colorGeneration.polarity == "dark" then
-            "adwaita-dark"
-          else
-            "adwaita";
-        kde = "breeze";
-        qtct = "kvantum";
-      };
-=======
   config = [
     (
       { cfg }:
@@ -100,7 +81,6 @@ mkTarget {
           ++ (lib.optional (config.qt.style.name != recommendedStyle)
             "stylix: qt: Changing `config.qt.style` is unsupported and may result in breakage! Use with caution!"
           );
->>>>>>> e3fcc65 (qt: migrate to mkTarget (#2266))
 
         qt = lib.mkMerge [
           {
