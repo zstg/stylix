@@ -160,7 +160,8 @@ in
           pkgs.runCommand "palette.json"
             {
               nativeBuildInputs = [
-                config.stylix.inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
+                # config.stylix.inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
+                pkgs.matugen
               ];
               env = {
                 CONTRAST = toString cfg.colorGeneration.contrast;
@@ -174,6 +175,7 @@ in
             }
             ''
               matugen \
+                --prefer saturation \
                 --contrast "$CONTRAST" \
                 --lightness-dark "$LIGHTNESSDARK" \
                 --lightness-light "$LIGHTNESSLIGHT" \
@@ -196,16 +198,19 @@ in
           readOnly = true;
           internal = true;
           default =
-            builtins.mapAttrs
-              (
-                let
-                  inherit (lib.importJSON cfg.generated.json) colors;
-                in
-                _: color: colors.${color}.${cfg.colorGeneration.polarity}
-              )
-              (
-                if cfg.colorGeneration.polarity == "dark" then
-                  {
+            let
+              inherit (lib.importJSON cfg.generated.json) colors;
+              polarity = cfg.colorGeneration.polarity;
+              extractHex =
+                role:
+                  let
+                    entry = colors.${role}.${polarity};
+                    raw = if builtins.isAttrs entry then entry.color else entry;
+                  in
+                  lib.removePrefix "#" raw;
+            in
+            builtins.mapAttrs (_: extractHex) (
+                if cfg.colorGeneration.polarity == "dark" then {
                     base00 = "surface_container_lowest";
                     base01 = "surface_container";
                     base02 = "surface_container_highest";
@@ -222,10 +227,7 @@ in
                     base0D = "surface_tint";
                     base0E = "tertiary_fixed";
                     base0F = "on_error_container";
-                  }
-
-                else
-                  {
+                } else {
                     base00 = "surface";
                     base01 = "surface_container";
                     base02 = "surface_container_highest";
