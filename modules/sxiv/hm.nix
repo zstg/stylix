@@ -7,8 +7,8 @@ mkTarget {
     })
     ({ colors }: {
       xresources.properties = {
-        "Sxiv.foreground" = "#${colors.base01}";
-        "Sxiv.background" = "#${colors.base04}";
+        "Sxiv.foreground" = "#${colors.on_surface}";
+        "Sxiv.background" = "#${colors.surface}";
       };
     })
   ];

@@ -27,31 +27,31 @@ mkTarget {
     })
     ({ colors }: {
       xresources.properties = with colors.withHashtag; {
-        "*foreground" = base05;
-        "*background" = base00;
-        "*cursorColor" = base05;
-        "*color0" = base00;
-        "*color1" = base08;
-        "*color2" = base0B;
-        "*color3" = base0A;
-        "*color4" = base0D;
-        "*color5" = base0E;
-        "*color6" = base0C;
-        "*color7" = base05;
-        "*color8" = base02;
-        "*color9" = base08;
-        "*color10" = base0B;
-        "*color11" = base0A;
-        "*color12" = base0D;
-        "*color13" = base0E;
-        "*color14" = base0C;
-        "*color15" = base07;
-        "*color16" = base09;
-        "*color17" = base0F;
-        "*color18" = base01;
-        "*color19" = base02;
-        "*color20" = base04;
-        "*color21" = base06;
+        "*foreground" = on_surface;
+        "*background" = surface;
+        "*cursorColor" = on_surface;
+        "*color0" = surface_container_lowest;
+        "*color1" = error;
+        "*color2" = primary;
+        "*color3" = secondary;
+        "*color4" = surface_tint;
+        "*color5" = tertiary;
+        "*color6" = primary_fixed;
+        "*color7" = on_surface;
+        "*color8" = surface_container_highest;
+        "*color9" = error_container;
+        "*color10" = primary_fixed_dim;
+        "*color11" = secondary_fixed_dim;
+        "*color12" = primary_container;
+        "*color13" = tertiary_fixed_dim;
+        "*color14" = secondary_fixed;
+        "*color15" = on_primary_fixed_variant;
+        "*color16" = tertiary_container;
+        "*color17" = on_error_container;
+        "*color18" = surface_container;
+        "*color19" = surface_container_high;
+        "*color20" = on_surface_variant;
+        "*color21" = tertiary_fixed;
       };
     })
   ];

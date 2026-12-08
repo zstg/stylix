@@ -94,12 +94,38 @@ in
           "tonal-spot"
           "vibrant"
         ];
-        default = "content";
-        example = "tonal-spot";
+        default = "tonal-spot";
+        example = "content";
         description = ''
           [Matugen](https://github.com/InioX/matugen)'s color scheme type.
         '';
         apply = value: "scheme-${value}";
+      };
+
+      sourceColorIndex = lib.mkOption {
+        type = lib.types.int;
+        default = 0;
+        description = ''
+          Index of the candidate source color to select when Matugen finds
+          multiple source colors in a non-interactive environment.
+        '';
+      };
+
+      prefer = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.enum [
+            "saturation"
+            "hue"
+            "lightness"
+            "darkness"
+            "closest-to-fallback"
+          ]
+        );
+        default = null;
+        description = ''
+          Optional Matugen source-color preference (`--prefer`). When null,
+          `sourceColorIndex` (`--source-color-index`) is used instead.
+        '';
       };
     };
 
@@ -171,11 +197,16 @@ in
                 LIGHTNESSDARK = toString cfg.colorGeneration.lightness.dark;
                 LIGHTNESSLIGHT = toString cfg.colorGeneration.lightness.light;
                 SCHEME = cfg.colorGeneration.scheme;
+                SOURCE_COLOR_ARG =
+                  if cfg.colorGeneration.prefer != null then
+                    "--prefer=${cfg.colorGeneration.prefer}"
+                  else
+                    "--source-color-index=${toString cfg.colorGeneration.sourceColorIndex}";
               };
             }
             ''
               matugen \
-                --prefer saturation \
+                "$SOURCE_COLOR_ARG" \
                 --contrast "$CONTRAST" \
                 --lightness-dark "$LIGHTNESSDARK" \
                 --lightness-light "$LIGHTNESSLIGHT" \
@@ -199,53 +230,76 @@ in
           internal = true;
           default =
             let
-              inherit (lib.importJSON cfg.generated.json) colors;
+              generatedData = lib.importJSON cfg.generated.json;
               polarity = cfg.colorGeneration.polarity;
-              extractHex =
-                role:
-                  let
-                    entry = colors.${role}.${polarity};
-                    raw = if builtins.isAttrs entry then entry.color else entry;
-                  in
+              extractFrom =
+                section: role:
+                let
+                  entry = section.${role}.${polarity};
+                  raw = if builtins.isAttrs entry then entry.color else entry;
+                in
                   lib.removePrefix "#" raw;
             in
-            builtins.mapAttrs (_: extractHex) (
-                if cfg.colorGeneration.polarity == "dark" then {
-                    base00 = "surface_container_lowest";
-                    base01 = "surface_container";
-                    base02 = "surface_container_highest";
-                    base03 = "outline";
-                    base04 = "on_surface_variant";
-                    base05 = "on_surface";
-                    base06 = "secondary_fixed";
-                    base07 = "primary";
-                    base08 = "error";
-                    base09 = "tertiary";
-                    base0A = "secondary";
-                    base0B = "primary";
-                    base0C = "primary_fixed";
-                    base0D = "surface_tint";
-                    base0E = "tertiary_fixed";
-                    base0F = "on_error_container";
-                } else {
-                    base00 = "surface";
-                    base01 = "surface_container";
-                    base02 = "surface_container_highest";
-                    base03 = "outline";
-                    base04 = "on_surface_variant";
-                    base05 = "on_surface";
-                    base06 = "tertiary_container";
-                    base07 = "on_primary_fixed_variant";
-                    base08 = "error";
-                    base09 = "tertiary";
-                    base0A = "secondary";
-                    base0B = "primary";
-                    base0C = "primary_container";
-                    base0D = "surface_tint";
-                    base0E = "secondary_fixed_dim";
-                    base0F = "inverse_surface";
-                  }
-              );
+               if generatedData ? base16 then
+                builtins.mapAttrs (_: role: extractFrom generatedData.base16 role) {
+                  base00 = "base00";
+                  base01 = "base01";
+                  base02 = "base02";
+                  base03 = "base03";
+                  base04 = "base04";
+                  base05 = "base05";
+                  base06 = "base06";
+                  base07 = "base07";
+                  base08 = "base08";
+                  base09 = "base09";
+                  base0A = "base0a";
+                  base0B = "base0b";
+                  base0C = "base0c";
+                  base0D = "base0d";
+                  base0E = "base0e";
+                  base0F = "base0f";
+                }
+                else
+                builtins.mapAttrs (_: role: extractFrom generatedData.colors role) (
+                  if polarity == "dark" then
+                    {
+                      base00 = "surface_container_lowest";
+                      base01 = "surface_container";
+                      base02 = "surface_container_highest";
+                      base03 = "outline";
+                      base04 = "on_surface_variant";
+                      base05 = "on_surface";
+                      base06 = "secondary_fixed";
+                      base07 = "primary";
+                      base08 = "error";
+                      base09 = "tertiary";
+                      base0A = "secondary";
+                      base0B = "primary";
+                      base0C = "primary_fixed";
+                      base0D = "surface_tint";
+                      base0E = "tertiary_fixed";
+                      base0F = "on_error_container";
+                    }
+                  else
+                    {
+                      base00 = "surface";
+                      base01 = "surface_container";
+                      base02 = "surface_container_highest";
+                      base03 = "outline";
+                      base04 = "on_surface_variant";
+                      base05 = "on_surface";
+                      base06 = "tertiary_container";
+                      base07 = "on_primary_fixed_variant";
+                      base08 = "error";
+                      base09 = "tertiary";
+                      base0A = "secondary";
+                      base0B = "primary";
+                      base0C = "primary_container";
+                      base0D = "surface_tint";
+                      base0E = "secondary_fixed_dim";
+                      base0F = "inverse_surface";
+                    }
+                );
         }
         // {
           author = "Stylix";
@@ -321,56 +375,138 @@ in
     };
   };
 
-  config = {
-    # This attrset can be used like a function too, see
-    # https://github.com/SenchoPens/base16.nix/blob/b390e87cd404e65ab4d786666351f1292e89162a/README.md#theme-step-22
-    lib.stylix.colors = (cfg.base16.mkSchemeAttrs cfg.base16Scheme).override cfg.override;
+  config =
+    let
+      generatedData = lib.importJSON cfg.generated.json;
+      polarity = cfg.colorGeneration.polarity;
 
-    stylix.generated.fileTree = {
-      # The raw output of the palette generator.
-      "stylix/generated.json" = {
-        # We import the generated palette during evaluation but don't make it
-        # a dependency, which means the garbage collector is free to delete it
-        # immediately. Future evaluations may need to download, compile, and
-        # run the palette generator from scratch to recreate the same palette.
-        #
-        # To improve performance, we can make the generated file part of the
-        # system, which protects it from garbage collection and so increases
-        # the potential for reuse between evaluations.
-        #
-        # The palette generator executable is not affected, and can still be
-        # cleaned up as usual, so the overhead on system size is less than a
-        # kilobyte.
-        source = cfg.generated.json;
+      extractToken =
+        entry:
+        let
+          raw =
+            if builtins.isAttrs entry && entry ? ${polarity} then
+              (if builtins.isAttrs entry.${polarity} then entry.${polarity}.color else entry.${polarity})
+            else if builtins.isAttrs entry && entry ? color then
+              entry.color
+            else
+              entry;
+        in
+          lib.removePrefix "#" (toString raw);
 
-        # Only do this when `base16Scheme` is still the option default, which
-        # is when the generated palette is used. Depending on the file in other
-        # cases would force the palette generator to run when we never read the
-        # output.
-        #
-        # Controlling this by comparing against the default value with == would
-        # also force the palette generator to run, as we would have to evaluate
-        # the default value to check for equality. To work around this, we
-        # check only the priority of the resolved value. The priority of option
-        # defaults is 1500 [1], and any value less than this means the user has
-        # changed the option.
-        #
-        # [1]: https://github.com/NixOS/nixpkgs/blob/5f30488d37f91fd41f0d40437621a8563a70b285/lib/modules.nix#L1063
-        enable = options.stylix.base16Scheme.highestPrio >= 1500;
+      rawColors = builtins.mapAttrs (_: extractToken) generatedData.colors;
+      withHashtag = builtins.mapAttrs (_: hex: "#${hex}") rawColors;
+
+      # Render a template file containing Material You roles ({{primary}}, {{primary-hex}}, etc.)
+      # as well as Base16 fallback placeholders ({{base00}}, {{base0D-hex}}, {{base00-rgb-r}}, etc.)
+      renderTemplate =
+        {
+          template,
+          extension ? "",
+        }:
+        let
+          hexChars = {
+            "0" = 0; "1" = 1; "2" = 2; "3" = 3;
+            "4" = 4; "5" = 5; "6" = 6; "7" = 7;
+            "8" = 8; "9" = 9;
+            "a" = 10; "b" = 11; "c" = 12; "d" = 13; "e" = 14; "f" = 15;
+            "A" = 10; "B" = 11; "C" = 12; "D" = 13; "E" = 14; "F" = 15;
+          };
+
+          hexByteToDec =
+            pair:
+            let
+              hi = hexChars.${builtins.substring 0 1 pair};
+              lo = hexChars.${builtins.substring 1 1 pair};
+            in
+            toString (hi * 16 + lo);
+
+          decPlaceholdersFor =
+            key: rawHex:
+            let
+              clean = lib.removePrefix "#" rawHex;
+            in
+            [
+              { name = "{{${key}-dec-r}}"; value = hexByteToDec (builtins.substring 0 2 clean); }
+              { name = "{{${key}-dec-g}}"; value = hexByteToDec (builtins.substring 2 2 clean); }
+              { name = "{{${key}-dec-b}}"; value = hexByteToDec (builtins.substring 4 2 clean); }
+            ];
+
+          allDecEntries =
+            lib.concatLists (lib.mapAttrsToList decPlaceholdersFor rawColors);
+
+          b16Raw = lib.filterAttrs (k: _: lib.hasPrefix "base" k) base16SchemeAttrs;
+          b16Hex = lib.filterAttrs (k: _: lib.hasPrefix "base" k) base16SchemeAttrs.withHashtag;
+
+          placeholders =
+            (lib.mapAttrsToList (k: _: "{{${k}}}") rawColors)
+            ++ (lib.mapAttrsToList (k: _: "{{${k}-hex}}") withHashtag)
+            ++ (map (x: x.name) allDecEntries)
+            ++ (lib.mapAttrsToList (k: _: "{{${k}}}") b16Raw)
+            ++ (lib.mapAttrsToList (k: _: "{{${k}-hex}}") b16Hex);
+
+          replacements =
+            (lib.attrValues rawColors)
+            ++ (lib.attrValues withHashtag)
+            ++ (map (x: x.value) allDecEntries)
+            ++ (lib.attrValues b16Raw)
+            ++ (lib.attrValues b16Hex);
+
+          rendered = builtins.replaceStrings placeholders replacements (builtins.readFile template);
+        in
+          pkgs.writeText "stylix-matugen${extension}" rendered;
+      rawBase16 =
+        if generatedData ? base16 then
+          builtins.mapAttrs (_: entry: lib.removePrefix "#" (toString (
+            if builtins.isAttrs entry && entry ? ${polarity} then
+              (if builtins.isAttrs entry.${polarity} then entry.${polarity}.color else entry.${polarity})
+            else
+              entry
+          ))) generatedData.base16
+        else
+          { };
+
+      matugenColors = rawColors // {
+        inherit withHashtag polarity;
+        mode = polarity;
+        scheme = "Stylix";
+        author = "zstg";
+        slug = "stylix";
+        base16 = rawBase16;
+        stylixBase16 = base16SchemeAttrs.withHashtag;
+        matugenBase16 = rawBase16;
+        all = {
+          raw = rawColors;
+          hex = withHashtag;
+        };
+        __functor = _: args: renderTemplate args;
       };
 
-      # The current palette, with overrides applied.
-      "stylix/palette.json".source = config.lib.stylix.colors {
-        template = ./palette.json.mustache;
-        extension = ".json";
-      };
+      /* USAGE
+      colors.all.hex.primary
+      colors.stylixBase16.base00
+      colors.matugenBase16.base00
+      */
 
-      # We also provide a HTML version which is useful for viewing the colors
-      # during development.
-      "stylix/palette.html".source = config.lib.stylix.colors {
-        template = ./palette.html.mustache;
-        extension = ".html";
+      base16SchemeAttrs = (cfg.base16.mkSchemeAttrs cfg.base16Scheme).override cfg.override;
+    in
+      {
+        lib.stylix.base16Colors = base16SchemeAttrs; # if you use rawBase16 instead of base16SchemeAttrs, the base16 colors come from matugen. Stylix is much better than matugen when it comes to generating base16 schemes, so base16SchemeAttrs is used.
+        lib.stylix.colors = matugenColors; 
+        stylix.generated.fileTree = {
+          "stylix/generated.json" = {
+            source = cfg.generated.json;
+            enable = options.stylix.base16Scheme.highestPrio >= 1500;
+          };
+
+          "stylix/palette.json".source = base16SchemeAttrs {
+            template = ./palette.json.mustache;
+            extension = ".json";
+          };
+
+          "stylix/palette.html".source = base16SchemeAttrs {
+            template = ./palette.html.mustache;
+            extension = ".html";
+          };
+        };
       };
-    };
-  };
 }

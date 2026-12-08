@@ -10,6 +10,8 @@ let
   inherit (config.lib.stylix) colors mkEnableTarget mkEnableWallpaper;
   inherit (config.stylix) image;
 
+  schemeName = colors.scheme or "Stylix";
+
   mergeWithImage =
     default: withImage:
     let
@@ -70,7 +72,7 @@ let
   # in kebab-case will load when selected manually, but don't work with a
   # look and feel package.
   colorschemeSlug = lib.concatStrings (
-    lib.filter lib.isString (builtins.split "[^a-zA-Z]" colors.scheme)
+    lib.filter lib.isString (builtins.split "[^a-zA-Z]" schemeName)
   );
 
   colorEffect = {
@@ -83,46 +85,34 @@ let
   };
 
   mkColorTriple =
-    name:
-    lib.concatStringsSep "," (
-      map (color: colors."${name}-rgb-${color}") [
-        "r"
-        "g"
-        "b"
-      ]
-    );
-
-  mkColorMapping =
-    num:
+    token:
     let
-      hex = "base0${lib.toHexString num}";
+      hex = lib.removePrefix "#" (toString colors.${token});
+      r = lib.fromHexString (builtins.substring 0 2 hex);
+      g = lib.fromHexString (builtins.substring 2 2 hex);
+      b = lib.fromHexString (builtins.substring 4 2 hex);
     in
-    {
-      name = hex;
-      value = mkColorTriple hex;
-    };
+    "${toString r},${toString g},${toString b}";
 
-  colors' = builtins.listToAttrs (map mkColorMapping (lib.range 0 15));
-
-  kdecolors = with colors'; {
-    BackgroundNormal = base00;
-    BackgroundAlternate = base01;
-    DecorationFocus = base0D;
-    DecorationHover = base0D;
-    ForegroundNormal = base05;
-    ForegroundActive = base05;
-    ForegroundInactive = base05;
-    ForegroundLink = base05;
-    ForegroundVisited = base05;
-    ForegroundNegative = base08;
-    ForegroundNeutral = base0D;
-    ForegroundPositive = base0B;
+  kdecolors = {
+    BackgroundNormal = mkColorTriple "surface";
+    BackgroundAlternate = mkColorTriple "surface_container";
+    DecorationFocus = mkColorTriple "primary";
+    DecorationHover = mkColorTriple "primary";
+    ForegroundNormal = mkColorTriple "on_surface";
+    ForegroundActive = mkColorTriple "on_surface";
+    ForegroundInactive = mkColorTriple "on_surface_variant";
+    ForegroundLink = mkColorTriple "primary";
+    ForegroundVisited = mkColorTriple "tertiary";
+    ForegroundNegative = mkColorTriple "error";
+    ForegroundNeutral = mkColorTriple "secondary";
+    ForegroundPositive = mkColorTriple "primary";
   };
 
   colorscheme = {
     General = {
       ColorScheme = colorschemeSlug;
-      Name = colors.scheme;
+      Name = schemeName;
     };
 
     "ColorEffects:Disabled" = colorEffect;
@@ -135,23 +125,23 @@ let
     "Colors:Complementary" = kdecolors;
     "Colors:Selection" =
       kdecolors
-      // (with colors'; {
-        BackgroundNormal = base0D;
-        BackgroundAlternate = base0D;
-        ForegroundNormal = base00;
-        ForegroundActive = base00;
-        ForegroundInactive = base00;
-        ForegroundLink = base00;
-        ForegroundVisited = base00;
-      });
+      // {
+        BackgroundNormal = mkColorTriple "primary_container";
+        BackgroundAlternate = mkColorTriple "primary_container";
+        ForegroundNormal = mkColorTriple "on_primary_container";
+        ForegroundActive = mkColorTriple "on_primary_container";
+        ForegroundInactive = mkColorTriple "on_primary_container";
+        ForegroundLink = mkColorTriple "on_primary_container";
+        ForegroundVisited = mkColorTriple "on_primary_container";
+      };
 
-    WM = with colors'; {
-      activeBlend = base0A;
-      activeBackground = base00;
-      activeForeground = base05;
-      inactiveBlend = base03;
-      inactiveBackground = base00;
-      inactiveForeground = base05;
+    WM = {
+      activeBlend = mkColorTriple "secondary";
+      activeBackground = mkColorTriple "surface_container_low";
+      activeForeground = mkColorTriple "on_surface";
+      inactiveBlend = mkColorTriple "outline_variant";
+      inactiveBackground = mkColorTriple "surface";
+      inactiveForeground = mkColorTriple "on_surface_variant";
     };
   };
 

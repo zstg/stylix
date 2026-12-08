@@ -1,24 +1,29 @@
 { mkTarget, ... }:
 mkTarget {
-  config = { colors }: {
-    xdg.configFile."gdu/gdu.yaml" = {
-      enable = true;
-      text = with colors.withHashtag; ''
-        style:
-          selected-row:
-            text-color: "${base05}"
-            background-color: "${base00}"
-          result-row:
-            number-color: "${base06}"
-            directory-color: "${base02}"
-          footer:
-            text-color: "${base05}"
-            background-color: "${base00}"
-            number-color: "${base06}"
-          header:
-            text-color: "${base05}"
-            background-color: "${base00}"
-      '';
+  config =
+    { colors }:
+    let
+      hex = colors.all.hex or colors.withHashtag;
+    in
+    {
+      xdg.configFile."gdu/gdu.yaml" = {
+        enable = true;
+        text = ''
+          style:
+            selected-row:
+              text-color: "${hex.on_primary_container}"
+              background-color: "${hex.primary_container}"
+            result-row:
+              number-color: "${hex.secondary}"
+              directory-color: "${hex.primary}"
+            footer:
+              text-color: "${hex.on_surface}"
+              background-color: "${hex.surface_container_low}"
+              number-color: "${hex.tertiary}"
+            header:
+              text-color: "${hex.on_surface}"
+              background-color: "${hex.surface_container_low}"
+        '';
+      };
     };
-  };
 }
