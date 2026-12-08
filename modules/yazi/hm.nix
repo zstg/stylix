@@ -9,8 +9,48 @@ mkTarget {
 
   config = { cfg, colors }: {
     programs.yazi.theme =
-      with colors.withHashtag;
       let
+        m3 = colors.withHashtag;
+
+        surface = m3.surface;
+        surfaceDim = m3.surface_dim;
+        surfaceBright = m3.surface_bright;
+        surfaceLow = m3.surface_container_low;
+        surfaceMed = m3.surface_container;
+        surfaceHigh = m3.surface_container_high;
+        surfaceHighest = m3.surface_container_highest;
+
+        onSurface = m3.on_surface;
+        onSurfaceVar = m3.on_surface_variant;
+        outline = m3.outline;
+        outlineVar = m3.outline_variant;
+
+        primary = m3.primary;
+        onPrimary = m3.on_primary;
+        primaryFixed = m3.primary_fixed;
+        primaryFixedDim = m3.primary_fixed_dim;
+        primaryContainer = m3.primary_container;
+        onPrimaryContainer = m3.on_primary_container;
+
+        secondary = m3.secondary;
+        onSecondary = m3.on_secondary;
+        secondaryFixed = m3.secondary_fixed;
+        secondaryFixedDim = m3.secondary_fixed_dim;
+        secondaryContainer = m3.secondary_container;
+        onSecondaryContainer = m3.on_secondary_container;
+
+        tertiary = m3.tertiary;
+        onTertiary = m3.on_tertiary;
+        tertiaryFixed = m3.tertiary_fixed;
+        tertiaryFixedDim = m3.tertiary_fixed_dim;
+        tertiaryContainer = m3.tertiary_container;
+        onTertiaryContainer = m3.on_tertiary_container;
+
+        error = m3.error;
+        onError = m3.on_error;
+        errorContainer = m3.error_container;
+        onErrorContainer = m3.on_error_container;
+
         mkFg = fg: { inherit fg; };
         mkBg = bg: { inherit bg; };
         mkBoth = fg: bg: { inherit fg bg; };
@@ -25,100 +65,100 @@ mkTarget {
             extension = ".tmTheme";
           };
 
-          cwd = mkFg cyan;
-          find_keyword = mkFg green // {
+          cwd = mkFg primaryFixed;
+          find_keyword = mkFg tertiary // {
             bold = true;
           };
-          find_position = mkFg magenta;
-          marker_selected = mkSame yellow;
-          marker_copied = mkSame green;
-          marker_cut = mkSame red;
-          border_style = mkFg base04;
+          find_position = mkFg tertiaryFixedDim;
+          marker_selected = mkSame secondary;
+          marker_copied = mkSame tertiary;
+          marker_cut = mkSame error;
+          border_style = mkFg outlineVar;
 
-          count_copied = mkBoth base00 green;
-          count_cut = mkBoth base00 red;
-          count_selected = mkBoth base00 yellow;
+          count_copied = mkBoth onTertiary tertiary;
+          count_cut = mkBoth onError error;
+          count_selected = mkBoth onSecondary secondary;
         };
 
         indicator = rec {
-          current = mkBg base02 // {
+          current = mkBg surfaceHigh // {
             bold = true;
           };
           preview = current;
         };
 
         tabs = {
-          active = mkBoth base00 blue // {
+          active = mkBoth onPrimary primary // {
             bold = true;
           };
-          inactive = mkBoth blue base01;
+          inactive = mkBoth primary surfaceMed;
         };
 
         mode = {
-          normal_main = mkBoth base00 blue // {
+          normal_main = mkBoth onPrimary primary // {
             bold = true;
           };
-          normal_alt = mkBoth blue base00;
-          select_main = mkBoth base00 green // {
+          normal_alt = mkBoth primary surface;
+          select_main = mkBoth onTertiary tertiary // {
             bold = true;
           };
-          select_alt = mkBoth green base00;
-          unset_main = mkBoth base00 brown // {
+          select_alt = mkBoth tertiary surface;
+          unset_main = mkBoth onErrorContainer error // {
             bold = true;
           };
-          unset_alt = mkBoth brown base00;
+          unset_alt = mkBoth onErrorContainer surface;
         };
 
         status = {
-          progress_label = mkBoth base05 base00;
-          progress_normal = mkBoth base05 base00;
-          progress_error = mkBoth red base00;
-          perm_type = mkFg blue;
-          perm_read = mkFg yellow;
-          perm_write = mkFg red;
-          perm_exec = mkFg green;
-          perm_sep = mkFg cyan;
+          progress_label = mkBoth onSurface surface;
+          progress_normal = mkBoth onSurface surface;
+          progress_error = mkBoth error surface;
+          perm_type = mkFg primary;
+          perm_read = mkFg secondary;
+          perm_write = mkFg error;
+          perm_exec = mkFg tertiary;
+          perm_sep = mkFg primaryFixed;
         };
 
         pick = {
-          border = mkFg blue;
-          active = mkFg magenta;
-          inactive = mkFg base05;
+          border = mkFg primary;
+          active = mkFg tertiaryFixedDim;
+          inactive = mkFg onSurface;
         };
 
         input = {
-          border = mkFg blue;
-          title = mkFg base05;
-          value = mkFg base05;
-          selected = mkBg base03;
+          border = mkFg primary;
+          title = mkFg onSurface;
+          value = mkFg onSurface;
+          selected = mkBg surfaceHighest;
         };
 
         completion = {
-          border = mkFg blue;
-          active = mkBoth magenta base03;
-          inactive = mkFg base05;
+          border = mkFg primary;
+          active = mkBoth tertiaryFixedDim surfaceHighest;
+          inactive = mkFg onSurface;
         };
 
         tasks = {
-          border = mkFg blue;
-          title = mkFg base05;
-          hovered = mkBoth base05 base03;
+          border = mkFg primary;
+          title = mkFg onSurface;
+          hovered = mkBoth onSurface surfaceHighest;
         };
 
         which = {
-          mask = mkBg base02;
-          cand = mkFg cyan;
-          rest = mkFg brown;
-          desc = mkFg base05;
-          separator_style = mkFg base04;
+          mask = mkBg surfaceHigh;
+          cand = mkFg primaryFixed;
+          rest = mkFg onErrorContainer;
+          desc = mkFg onSurface;
+          separator_style = mkFg outlineVar;
         };
 
         help = {
-          on = mkFg magenta;
-          run = mkFg cyan;
-          desc = mkFg base05;
-          hovered = mkBoth base05 base03;
-          footer = mkFg base05;
+          on = mkFg tertiaryFixedDim;
+          run = mkFg primaryFixed;
+          desc = mkFg onSurface;
+          hovered = mkBoth onSurface surfaceHighest;
+          footer = mkFg onSurface;
         };
 
         # https://github.com/sxyazi/yazi/blob/main/yazi-config/preset/theme.toml
@@ -127,31 +167,31 @@ mkTarget {
             mkRule = mime: fg: { inherit mime fg; };
           in
           [
-            (mkRule "image/*" cyan)
-            (mkRule "video/*" yellow)
-            (mkRule "audio/*" yellow)
+            (mkRule "image/*" primaryFixed)
+            (mkRule "video/*" secondary)
+            (mkRule "audio/*" secondary)
 
-            (mkRule "application/zip" magenta)
-            (mkRule "application/gzip" magenta)
-            (mkRule "application/tar" magenta)
-            (mkRule "application/bzip" magenta)
-            (mkRule "application/bzip2" magenta)
-            (mkRule "application/7z-compressed" magenta)
-            (mkRule "application/rar" magenta)
-            (mkRule "application/xz" magenta)
+            (mkRule "application/zip" tertiaryFixedDim)
+            (mkRule "application/gzip" tertiaryFixedDim)
+            (mkRule "application/tar" tertiaryFixedDim)
+            (mkRule "application/bzip" tertiaryFixedDim)
+            (mkRule "application/bzip2" tertiaryFixedDim)
+            (mkRule "application/7z-compressed" tertiaryFixedDim)
+            (mkRule "application/rar" tertiaryFixedDim)
+            (mkRule "application/xz" tertiaryFixedDim)
 
-            (mkRule "application/doc" green)
-            (mkRule "application/pdf" green)
-            (mkRule "application/rtf" green)
-            (mkRule "application/vnd.*" green)
+            (mkRule "application/doc" tertiary)
+            (mkRule "application/pdf" tertiary)
+            (mkRule "application/rtf" tertiary)
+            (mkRule "application/vnd.*" tertiary)
 
             # Use url rule for folders as folder mime types do not get checked until they are hovered
             {
               url = "*/";
-              fg = blue;
+              fg = primary;
               bold = cfg.boldDirectory;
             }
-            (mkRule "*" base05)
+            (mkRule "*" onSurface)
           ];
 
         icon =
@@ -166,20 +206,20 @@ mkTarget {
                   mkIcon text fg // { inherit name; };
               in
               [
-                (mkDirIcon ".config" "" orange)
-                (mkDirIcon ".git" "" cyan)
-                (mkDirIcon ".github" "" blue)
-                (mkDirIcon ".npm" "" blue)
-                (mkDirIcon "Desktop" "" cyan)
-                (mkDirIcon "Development" "" cyan)
-                (mkDirIcon "Documents" "" cyan)
-                (mkDirIcon "Downloads" "" cyan)
-                (mkDirIcon "Library" "" cyan)
-                (mkDirIcon "Movies" "" cyan)
-                (mkDirIcon "Music" "" cyan)
-                (mkDirIcon "Pictures" "" cyan)
-                (mkDirIcon "Public" "" cyan)
-                (mkDirIcon "Videos" "" cyan)
+                (mkDirIcon ".config" "" tertiaryFixed)
+                (mkDirIcon ".git" "" primaryFixed)
+                (mkDirIcon ".github" "" primary)
+                (mkDirIcon ".npm" "" primary)
+                (mkDirIcon "Desktop" "" primaryFixed)
+                (mkDirIcon "Development" "" primaryFixed)
+                (mkDirIcon "Documents" "" primaryFixed)
+                (mkDirIcon "Downloads" "" primaryFixed)
+                (mkDirIcon "Library" "" primaryFixed)
+                (mkDirIcon "Movies" "" primaryFixed)
+                (mkDirIcon "Music" "" primaryFixed)
+                (mkDirIcon "Pictures" "" primaryFixed)
+                (mkDirIcon "Public" "" primaryFixed)
+                (mkDirIcon "Videos" "" primaryFixed)
               ];
 
             conds =
@@ -190,19 +230,19 @@ mkTarget {
               in
               [
                 # Special files
-                (mkCondsIcon "orphan" "" base05)
-                (mkCondsIcon "link" "" base04)
-                (mkCondsIcon "block" "" yellow)
-                (mkCondsIcon "char" "" yellow)
-                (mkCondsIcon "fifo" "" yellow)
-                (mkCondsIcon "sock" "" yellow)
-                (mkCondsIcon "sticky" "" yellow)
-                (mkCondsIcon "dummy" "" red)
+                (mkCondsIcon "orphan" "" onSurface)
+                (mkCondsIcon "link" "" outlineVar)
+                (mkCondsIcon "block" "" secondary)
+                (mkCondsIcon "char" "" secondary)
+                (mkCondsIcon "fifo" "" secondary)
+                (mkCondsIcon "sock" "" secondary)
+                (mkCondsIcon "sticky" "" secondary)
+                (mkCondsIcon "dummy" "" error)
 
                 # Fallback
-                (mkCondsIcon "dir" "" blue)
-                (mkCondsIcon "exec" "" green)
-                (mkCondsIcon "!dir" "" base05)
+                (mkCondsIcon "dir" "" primary)
+                (mkCondsIcon "exec" "" tertiary)
+                (mkCondsIcon "!dir" "" onSurface)
               ];
           };
       };
