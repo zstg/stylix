@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Original template: https://github.com/sharkdp/bat/blob/master/assets/themes/base16.tmTheme -->
-<!-- Copyright (c) 2018-2023 bat-developers (https://github.com/sharkdp/bat). -->
 <plist version="1.0">
     <dict>
         <key>author</key>
-        <string>Template: Chris Kempson, Scheme: Mitchell Kember</string>
+        <string>Matugen / Material You</string>
         <key>name</key>
         <string>Base16 Stylix</string>
         <key>colorSpaceName</key>
@@ -16,32 +14,21 @@
                 <key>settings</key>
                 <dict>
                     <key>background</key>
-                    <string>#{{base00-hex}}</string>
+                    <string>{{surface-hex}}</string>
                     <key>caret</key>
-                    <string>#{{base05-hex}}</string>
+                    <string>{{primary-hex}}</string>
                     <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
+                    <string>{{on_surface-hex}}</string>
                     <key>invisibles</key>
-                    <string>#{{base03-hex}}</string>
+                    <string>{{outline_variant-hex}}</string>
                     <key>lineHighlight</key>
-                    <string>#{{base03-hex}}</string>
+                    <string>{{surface_container_low-hex}}</string>
                     <key>selection</key>
-                    <string>#{{base02-hex}}</string>
+                    <string>{{surface_container_high-hex}}</string>
                     <key>gutter</key>
-                    <string>#{{base01-hex}}</string>
+                    <string>{{surface-hex}}</string>
                     <key>gutterForeground</key>
-                    <string>#{{base03-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Text</string>
-                <key>scope</key>
-                <string>variable.parameter.function</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
+                    <string>{{outline-hex}}</string>
                 </dict>
             </dict>
             <dict>
@@ -51,486 +38,183 @@
                 <string>comment, punctuation.definition.comment</string>
                 <key>settings</key>
                 <dict>
-                    <key>foreground</key>
-                    <string>#{{base03-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Punctuation</string>
-                <key>scope</key>
-                <string>punctuation.definition.string, punctuation.definition.variable, punctuation.definition.string, punctuation.definition.parameters, punctuation.definition.string, punctuation.definition.array</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Delimiters</string>
-                <key>scope</key>
-                <string>none</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Operators</string>
-                <key>scope</key>
-                <string>keyword.operator</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Keywords</string>
-                <key>scope</key>
-                <string>keyword</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Variables</string>
-                <key>scope</key>
-                <string>variable</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Functions</string>
-                <key>scope</key>
-                <string>entity.name.function, meta.require, support.function.any-method</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0D-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Labels</string>
-                <key>scope</key>
-                <string>entity.name.label</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0F-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Classes</string>
-                <key>scope</key>
-                <string>support.class, entity.name.class, entity.name.type.class, entity.name</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0A-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Classes</string>
-                <key>scope</key>
-                <string>meta.class</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base07-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Methods</string>
-                <key>scope</key>
-                <string>keyword.other.special-method</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0D-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Storage</string>
-                <key>scope</key>
-                <string>storage</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Support</string>
-                <key>scope</key>
-                <string>support.function</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0C-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Strings, Inherited Class</string>
-                <key>scope</key>
-                <string>string, constant.other.symbol, entity.other.inherited-class</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0B-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Integers</string>
-                <key>scope</key>
-                <string>constant.numeric</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Floats</string>
-                <key>scope</key>
-                <string>none</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Boolean</string>
-                <key>scope</key>
-                <string>none</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Constants</string>
-                <key>scope</key>
-                <string>constant</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Tags</string>
-                <key>scope</key>
-                <string>entity.name.tag</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base08-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Attributes</string>
-                <key>scope</key>
-                <string>entity.other.attribute-name</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Attribute IDs</string>
-                <key>scope</key>
-                <string>entity.other.attribute-name.id, punctuation.definition.entity</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0D-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Selector</string>
-                <key>scope</key>
-                <string>meta.selector</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Values</string>
-                <key>scope</key>
-                <string>none</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Headings</string>
-                <key>scope</key>
-                <string>markup.heading, punctuation.definition.heading, entity.name.section</string>
-                <key>settings</key>
-                <dict>
                     <key>fontStyle</key>
-                    <string></string>
+                    <string>italic</string>
                     <key>foreground</key>
-                    <string>#{{base0D-hex}}</string>
+                    <string>{{outline-hex}}</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Units</string>
+                <string>Keywords &amp; Control</string>
                 <key>scope</key>
-                <string>keyword.other.unit</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Bold</string>
-                <key>scope</key>
-                <string>markup.bold, punctuation.definition.bold</string>
+                <string>keyword, keyword.control, keyword.other</string>
                 <key>settings</key>
                 <dict>
                     <key>fontStyle</key>
                     <string>bold</string>
                     <key>foreground</key>
-                    <string>#{{base0A-hex}}</string>
+                    <string>{{primary-hex}}</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Italic</string>
+                <string>Storage &amp; Declarations</string>
                 <key>scope</key>
-                <string>markup.italic, punctuation.definition.italic</string>
+                <string>storage, storage.type, storage.modifier</string>
                 <key>settings</key>
                 <dict>
                     <key>fontStyle</key>
                     <string>italic</string>
                     <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
+                    <string>#d5a6ff</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Code</string>
+                <string>Strings</string>
                 <key>scope</key>
-                <string>markup.raw.inline</string>
+                <string>string, string.quoted, string.interpolated, string.template</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base0B-hex}}</string>
+                    <string>{{tertiary-hex}}</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Link Text</string>
+                <string>Numbers &amp; Constants</string>
                 <key>scope</key>
-                <string>string.other.link, punctuation.definition.string.end.markdown, punctuation.definition.string.begin.markdown</string>
+                <string>constant, constant.numeric, constant.language, constant.character, constant.other</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base08-hex}}</string>
+                    <string>#f7cf86</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Link Url</string>
+                <string>Functions &amp; Methods</string>
                 <key>scope</key>
-                <string>meta.link</string>
+                <string>entity.name.function, meta.function-call, support.function, meta.require</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
+                    <string>#8ec8ff</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Quotes</string>
+                <string>Types, Classes &amp; Attributes</string>
                 <key>scope</key>
-                <string>markup.quote</string>
+                <string>entity.name.type, entity.name.class, support.type, support.class, entity.other.attribute-name, entity.name.tag</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base09-hex}}</string>
+                    <string>#a8d5a2</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Separator</string>
+                <string>Variables &amp; Parameters</string>
                 <key>scope</key>
-                <string>meta.separator</string>
+                <string>variable, variable.parameter, variable.other, meta.definition.variable</string>
                 <key>settings</key>
                 <dict>
-                    <key>background</key>
-                    <string>#{{base02-hex}}</string>
                     <key>foreground</key>
-                    <string>#{{base05-hex}}</string>
+                    <string>{{on_surface-hex}}</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Inserted</string>
+                <string>Operators &amp; Punctuation</string>
+                <key>scope</key>
+                <string>keyword.operator, punctuation, punctuation.definition, punctuation.separator, punctuation.terminator, brace</string>
+                <key>settings</key>
+                <dict>
+                    <key>foreground</key>
+                    <string>{{on_surface_variant-hex}}</string>
+                </dict>
+            </dict>
+            <dict>
+                <key>name</key>
+                <string>Regex &amp; Escapes</string>
+                <key>scope</key>
+                <string>string.regexp, constant.character.escape, punctuation.section.embedded, variable.interpolation</string>
+                <key>settings</key>
+                <dict>
+                    <key>foreground</key>
+                    <string>{{error-hex}}</string>
+                </dict>
+            </dict>
+            <dict>
+                <key>name</key>
+                <string>Markup Headings &amp; Links</string>
+                <key>scope</key>
+                <string>markup.heading, entity.name.section, markup.underline.link, string.other.link, meta.link</string>
+                <key>settings</key>
+                <dict>
+                    <key>fontStyle</key>
+                    <string>bold</string>
+                    <key>foreground</key>
+                    <string>{{primary-hex}}</string>
+                </dict>
+            </dict>
+            <dict>
+                <key>name</key>
+                <string>Markup Bold &amp; Italic</string>
+                <key>scope</key>
+                <string>markup.bold, markup.italic, markup.raw.inline</string>
+                <key>settings</key>
+                <dict>
+                    <key>foreground</key>
+                    <string>{{tertiary-hex}}</string>
+                </dict>
+            </dict>
+            <dict>
+                <key>name</key>
+                <string>Diff Inserted</string>
                 <key>scope</key>
                 <string>markup.inserted</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base0B-hex}}</string>
+                    <string>#a8d5a2</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Deleted</string>
-                <key>scope</key>
-                <string>markup.deleted</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base08-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Changed</string>
+                <string>Diff Changed</string>
                 <key>scope</key>
                 <string>markup.changed</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
+                    <string>#f7cf86</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Colors</string>
+                <string>Diff Deleted</string>
                 <key>scope</key>
-                <string>constant.other.color</string>
+                <string>markup.deleted</string>
                 <key>settings</key>
                 <dict>
                     <key>foreground</key>
-                    <string>#{{base0C-hex}}</string>
+                    <string>{{error-hex}}</string>
                 </dict>
             </dict>
             <dict>
                 <key>name</key>
-                <string>Regular Expressions</string>
+                <string>Invalid / Deprecated</string>
                 <key>scope</key>
-                <string>string.regexp</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0C-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Escape Characters</string>
-                <key>scope</key>
-                <string>constant.character.escape</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0C-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Embedded</string>
-                <key>scope</key>
-                <string>punctuation.section.embedded, variable.interpolation</string>
-                <key>settings</key>
-                <dict>
-                    <key>foreground</key>
-                    <string>#{{base0E-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Illegal</string>
-                <key>scope</key>
-                <string>invalid.illegal</string>
+                <string>invalid, invalid.illegal, invalid.broken, invalid.deprecated, invalid.unimplemented</string>
                 <key>settings</key>
                 <dict>
                     <key>background</key>
-                    <string>#{{base08-hex}}</string>
+                    <string>{{error_container-hex}}</string>
                     <key>foreground</key>
-                    <string>#{{base07-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Broken</string>
-                <key>scope</key>
-                <string>invalid.broken</string>
-                <key>settings</key>
-                <dict>
-                    <key>background</key>
-                    <string>#{{base09-hex}}</string>
-                    <key>foreground</key>
-                    <string>#{{base00-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Deprecated</string>
-                <key>scope</key>
-                <string>invalid.deprecated</string>
-                <key>settings</key>
-                <dict>
-                    <key>background</key>
-                    <string>#{{base0F-hex}}</string>
-                    <key>foreground</key>
-                    <string>#{{base07-hex}}</string>
-                </dict>
-            </dict>
-            <dict>
-                <key>name</key>
-                <string>Unimplemented</string>
-                <key>scope</key>
-                <string>invalid.unimplemented</string>
-                <key>settings</key>
-                <dict>
-                    <key>background</key>
-                    <string>#{{base03-hex}}</string>
-                    <key>foreground</key>
-                    <string>#{{base07-hex}}</string>
+                    <string>{{on_error_container-hex}}</string>
                 </dict>
             </dict>
         </array>
