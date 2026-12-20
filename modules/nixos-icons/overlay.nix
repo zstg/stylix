@@ -18,7 +18,7 @@
             inherit (oldAttrs) src;
             prePatch =
               let
-                inherit (builtins) stringLength;
+                inherit (builtins) stringLength substring;
                 inherit (config.lib.stylix) colors;
 
                 inherit (lib)
@@ -26,39 +26,79 @@
                   max
                   min
                   pipe
+                  removePrefix
                   toHexString
-                  toInt
                   ;
+
+                b16Source =
+                  if colors ? stylixBase16 && colors.stylixBase16 != { } then
+                    colors.stylixBase16
+                  else if colors ? base16 && colors.base16 != { } then
+                    colors.base16
+                  else
+                    colors.matugenBase16 or { };
+
+                baseHex =
+                  name:
+                  let
+                    raw =
+                      b16Source.${name}
+                        or colors.all.raw.${name}
+                        or colors.${name}
+                        or "000000";
+                  in
+                  removePrefix "#" (toString raw);
+
+                hexByteToInt =
+                  hexByte:
+                  let
+                    hexMap = {
+                      "0" = 0; "1" = 1; "2" = 2; "3" = 3;
+                      "4" = 4; "5" = 5; "6" = 6; "7" = 7;
+                      "8" = 8; "9" = 9;
+                      "a" = 10; "b" = 11; "c" = 12; "d" = 13; "e" = 14; "f" = 15;
+                      "A" = 10; "B" = 11; "C" = 12; "D" = 13; "E" = 14; "F" = 15;
+                    };
+                    hi = hexMap.${substring 0 1 hexByte};
+                    lo = hexMap.${substring 1 1 hexByte};
+                  in
+                  hi * 16 + lo;
+
+                baseRgb =
+                  name:
+                  let
+                    hex = baseHex name;
+                  in
+                  {
+                    r = hexByteToInt (substring 0 2 hex);
+                    g = hexByteToInt (substring 2 2 hex);
+                    b = hexByteToInt (substring 4 2 hex);
+                  };
 
                 baseColorAdd =
                   colorName: add:
-                  pipe colorName [
-                    # convert to base color name to rgb attrset, and add specified value
-                    (
-                      colorName:
-                      map (elem: toInt colors."${colorName}-rgb-${elem}" + add.${elem}) [
-                        "r"
-                        "g"
-                        "b"
-                      ]
-                    )
-                    # clamp between 0 and 255
+                  let
+                    rgb = baseRgb colorName;
+                  in
+                  pipe [ "r" "g" "b" ] [
+                    (map (elem: rgb.${elem} + add.${elem}))
                     (map (min 255))
                     (map (max 0))
-                    # convert each to hex string
                     (map toHexString)
-                    # add leading 0 if necessary
                     (map (hex: if stringLength hex < 2 then "0" + hex else hex))
-                    # to one string
                     concatStrings
                   ];
+
+                base05 = baseHex "base05";
+                base0C = baseHex "base0C";
+                base0D = baseHex "base0D";
               in
               ''
                 substituteInPlace \
                   logo/nix-snowflake-white.svg \
                   --replace-fail \
                   '#ffffff' \
-                  '#${colors.base05}'
+                  '#${base05}'
 
                 # The normal snowflake uses 2 gradients, replace each bluish
                 # color with blue and each light-blueish color with cyan
@@ -78,7 +118,7 @@
                   logo/nix-snowflake-colours.svg \
                   --replace-fail \
                   '#7eb1dd' \
-                  '#${colors.base0C}'
+                  '#${base0C}'
 
                 substituteInPlace \
                   logo/nix-snowflake-colours.svg \
@@ -108,7 +148,7 @@
                   logo/nix-snowflake-colours.svg \
                   --replace-fail \
                   '#4a6baf' \
-                  '#${colors.base0D}'
+                  '#${base0D}'
 
                 substituteInPlace \
                   logo/nix-snowflake-colours.svg \

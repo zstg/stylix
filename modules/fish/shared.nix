@@ -10,7 +10,9 @@ mkTarget {
 
         # See https://github.com/tomyun/base16-fish/issues/7 for why this condition exists
         if test -z $TMUX && test -z $ZELLIJ
-          base16-${colors.slug}
+          if functions -q base16-${colors.slug}
+            base16-${colors.slug}
+          end
         end
       '';
   };
